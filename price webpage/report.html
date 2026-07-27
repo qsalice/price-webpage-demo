@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Design Report</title>
+</head>
+<body>
+    <h1>Design Report</h1>
+
+
+<!--start contents-->
+
+<p>Class: MANG6531</p>
+  <p>Task: Individual Coursework</p>
+  <p>Word count:1030</p>
+
+  <h2>1. Usability considerations</h2>
+
+  <h3>1.1 Stable and following standard rules</h3>
+
+  <p>
+    To facilitate adjustment and programming, I create PHP files and CSS files. In order to ensure the stability of web pages when parsed by different browsers and the design of responsive pages, I used the standard pattern learned in class at the beginning.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: using standard HTML structure ensures stable webpage compatibility and makes it easier to read. For users, this setup is more reliable across different devices.
+  </p>
+
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt; 
+&lt;title&gt;ClearNet Broadband&lt;/title&gt; 
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+
+  <h3>1.2 Built-in Report</h3>
+
+  <p>
+    To embed the design report and facilitate viewing, I used the AI suggested framework to code in a button. And then add &lt;div&gt; to determine the display range of the report on the page. I implement it through the following coding. As you can see, to prevent the proportion of the page from changing with different browsers, I set it to a fixed proportion, such as 33vw, where area represents the report part and main represents the main page.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Embedding the report within the website makes the experience more convenient and efficient and eliminates the need for additional file downloads. However, to maintain simplicity, the reference and appendix are not included in the webpage display.
+  </p>
+
+  <pre><code>&lt;!--report button--&gt;
+&lt;p&gt;&lt;input id="reportBtn" type="button" value="Show Report" class="button-grey" onclick="toggleReport()"&gt;
+&lt;/p&gt;
+&lt;div id="mainContent"&gt;</code></pre>
+
+  <h3>1.3 Distinguish the encoding of different parts</h3>
+
+  <p>
+    To distinguish the encoding of different parts, in the CSS file I use comments like this:
+  </p>
+
+  <pre><code>/* Background style */</code></pre>
+
+  <p>
+    This helps to quickly find relevant designs in subsequent modifications. At the same time, I want to use bootstrap and google web fonts, so I need to create links in the two files.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Clear PHP and CSS comments make the code easier to manage and update, thus reducing page errors and ensuring consistency of the page information seen by users.
+  </p>
+
+  <pre><code>&lt;!--Bootstrap CSS: used for responsive layout --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;!--my CSS--&gt;
+&lt;link rel="stylesheet" href="/~bt3n25/style.css"&gt;
+
+&lt;!--google font setting--&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2...(this is too long, here is just a example)"&gt;
+&lt;/head&gt;</code></pre>
+
+  <h2>2. Visual aesthetics</h2>
+
+  <h3>2.1 Fonts and colors</h3>
+
+  <p>
+    As mentioned before, I used different fonts and colors - to highlight the simple and efficient impression of the brand. They are mainly from google web fonts (source: https://fonts.google.com/) and bootstrap (source: https://getbootstrap.com/docs/5.3/content/typography/).
+  </p>
+
+  <p>
+    I tried to keep the two main designs, black and teal, to prevent eye fatigue and looking too cluttered. Some of these fonts can well highlight the uniqueness of the brand without appearing to be the same as other brands, such as "fascinate-inline-regular" in /* special fonts*/, a cute hollow font used to display the brand name. There is also "jersey-10", a pixel-style font that easily attracts people's attention. So, I use them in the mission part and small print part of the page.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Special fonts and limited color combinations are highly effective in creating a clear brand image, because website aesthetics depend not only on creative design elements but also on clear and orderly pages (Lavie and Tractinsky, 2004).
+  </p>
+
+  <pre><code>.fascinate-inline-regular {
+  font-family: "Fascinate Inline", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 80px;
+}
+
+.jersey-10 {
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 30px;
+  line-height: 0.8;
+  color: #777E88;
+}</code></pre>
+
+  <h3>2.2 Background</h3>
+
+  <p>
+    In terms of background selection, the main ones are white and light-colored backgrounds. The layout of the web page needs to distinguish between the report part and the homepage, so I added a light warm background to the homepage, which will not look too abrupt. At the same time, you can immediately see the color difference between the two parts when opening the report. In addition, such colors can also highlight the outline of the page table. That is to say, the table generally has a white background, so a page background different from white will produce a more prominent visual effect and guide people's attention and purchase intention.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Reading comfort and clear focus are crucial for user experience. Strong contrast helps users find the content they want.
+  </p>
+
+  <pre><code>body {
+  background-color: rgb(255, 250, 250);
+}</code></pre>
+
+  <h3>2.3 Brand icon and mission</h3>
+
+  <p>
+    Reasons &amp; Benefits: As a professional ISP website, our target users are primarily those who value simplicity and speed, hence the brand name ClearNet. The icon which I created myself, is a cheetah-shaped "C" and an "N" that visually represent how fast our websites and services are.
+  </p>
+
+  <h2>3. Choice of framework or template</h2>
+
+  <h3>3.1 Responsible Form style</h3>
+
+  <p>
+    Homepage size is different from laptop view to mobile phone view. I learned bootstrap and used black table style and added shadow by learning these pages:
+  </p>
+
+  <p>
+    https://getbootstrap.com/docs/5.3/content/tables/<br>
+    https://getbootstrap.com/docs/5.3/utilities/shadows/
+  </p>
+
+  <p>
+    For layout of fonts in tables, especially responsive tables, and center the fonts. I used the following template:
+  </p>
+
+  <p>
+    https://getbootstrap.com/docs/5.3/layout/grid/<br>
+    https://getbootstrap.com/docs/5.3/utilities/spacing/
+  </p>
+
+  <p>
+    This is the table part code generated after grabbing the data. You can see that the first set of tables in the middle of my page is responsive and can become a column instead of a row as the page changes.
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Responsive tables allow page content to adjust for different screen sizes, improving the user experience by helping users view and compare information more easily across devices (Hussain and Mkpojiogu, 2015). Also, The easy-to-compare three-column table helps users quickly understand speed, price, and selection options, guiding them to make rapid decisions.
+  </p>
+
+  <h3>3.2 Other Fonts</h3>
+
+  <p>
+    This webpage uses bootstrap styles more in main contents text, especially regarding titles:
+  </p>
+
+  <p>
+    https://getbootstrap.com/docs/5.3/content/typography/
+  </p>
+
+  <p>
+    Reasons &amp; Benefits: Bootstrap layout creates a clearer and more professional first impression, helping users quickly understand text content. In addition, layout, color, and font are key visual design factors that influence how users perceive and interact with a website (Thwairan, 2024).
+  </p>
+
+  <pre><code>&lt;!--logo and mission--&gt;
+&lt;header class="container py-4" style="width: 100%; padding: 0;"&gt;
+    &lt;div class="d-flex align-items-center gap-3" style="margin: 0; padding: 0;"&gt;
+    &lt;img src="/~bt3n25/logo.png" alt="ClearNet logo" style="width: 400px; height: auto; margin-left: -50px;"&gt;
+
+    &lt;div&gt;
+      &lt;h1 class="fascinate-inline-regular"&gt; ClearNet &lt;h1&gt;
+    &lt;h1 class="display-4 fw-bold text-center darktopic"&gt; Faster, Simpler, Clearer.&lt;/h1&gt;
+    &lt;p class="lead text-center jersey-10"&gt;Get your fast, reliable broadband packages in one place.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;/header&gt;</code></pre>
+
+  <p>Word count: 1030</p>
+
+  <p>See screenshoots, full references and log book template in docx.</p>
+
+<!--docx and disclaimer-->
+
+<p><a href="report.docx">Download docx design report here!</a></p>
+<p><br><br>(Note that this is a fictitious website that was developed by a student as part of a programming assignment. None of the content on this page is meant to be genuine nor should it be taken as such.)</p>
+</body> 
+</html>
